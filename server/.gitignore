@@ -38,9 +38,6 @@ coverage/
 .nyc_output/
 
 # Дополнительные настройки npm/yarn
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
 
 # Локальная база данных (если используете SQLite и т.п.)
 *.db

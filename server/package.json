@@ -1,25 +1,24 @@
 {
-  "name": "server",
+  "name": "baseknowledge-api",
   "version": "1.0.0",
-  "main": "../src/server.js",
+  "private": true,
+  "main": "src/server.js",
+  "engines": { "node": ">=22.15.0" },
   "scripts": {
-    "start": "node src/server.js",
-    "test": "echo \"Error:no test specifield\" && exit 1"
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "seed": "node --env-file-if-exists=.env src/seed.js",
+    "create-admin": "node --env-file-if-exists=.env src/create-admin.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
-    "axios": "^1.8.4",
     "bcrypt": "^6.0.0",
-    "better-sqlite3": "^11.6.0",
+    "better-sqlite3": "^11.10.0",
     "cors": "^2.8.5",
-    "express": "^4.21.1",
-    "fs": "^0.0.1-security",
-    "https": "^1.0.0",
+    "express": "^4.22.3",
     "jsonwebtoken": "^9.0.2",
-    "morgan": "^1.10.0",
-    "multer": "^1.4.5-lts.2",
-    "mysql": "^2.18.1",
-    "path": "^0.12.7",
-    "sqlite3": "^5.1.7"
+    "multer": "^2.4.0",
+    "sanitize-html": "^2.18.0"
   },
   "keywords": [],
   "author": "",

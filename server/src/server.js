@@ -1,24 +1,12 @@
-const app = require('./app');
-const db = require('../src/db/db')
-const PORT = 5000;
+const { createApp } = require('./app');
 
-/**
- * Запуск сервера
- */
-const server = app.listen(PORT, () => {
-    console.log(`Сервер запущен на http://localhost:${PORT}`);
-});
+const app = createApp();
+const port = Number(process.env.PORT || 5000);
+const server = app.listen(port, () => console.info(`BaseKnowledge: http://localhost:${port}`));
 
-/**
- * Обработка SIGINT для корректного завершения работы базы данных
- */
-process.on("SIGINT", () => {
-    db.close((err) => {
-        if (err) {
-            console.error("Ошибка при закрытии базы данных:", err.message);
-        } else {
-            console.log("Соединение с базой данных закрыто.");
-        }
-        process.exit(0);
-    });
-});
+function shutdown() {
+  server.close(() => { app.locals.db.close(); process.exit(0); });
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET to a random secret of at least 32 characters}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:5000}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      DB_PATH: /app/data/baseknowledge.db
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - app-data:/app/data
+    restart: unless-stopped
+    init: true
+
+volumes:
+  app-data:
