@@ -1,0 +1,57 @@
+.emoji-page {
+  width: min(1120px, 100% - 40px);
+  margin: 0 auto;
+  padding: 68px 0 96px;
+}
+
+.page-header { text-align: center; margin-bottom: 36px; }
+.eyebrow { margin: 0 0 12px; color: #7453d5; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.page-header h1 { margin: 0; color: #201a35; font-size: clamp(2.2rem, 6vw, 4.1rem); font-weight: 800; letter-spacing: -.06em; line-height: 1.05; }
+.page-intro { margin: 16px auto 0; color: #77718a; font-size: 1.05rem; }
+
+.search-panel { display: flex; align-items: center; gap: 12px; min-height: 66px; margin: 0 auto 46px; padding: 0 18px; border: 1px solid #e8e4f2; border-radius: 18px; background: #fff; box-shadow: 0 12px 34px rgb(52 35 103 / 8%); }
+.search-icon { color: #8a7db0; font-size: 2rem; line-height: 1; }
+.search-panel input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #29233d; font: inherit; font-size: 1rem; }
+.search-panel input::placeholder { color: #aaa4b9; }
+.clear-button { border: 0; border-radius: 10px; padding: 9px 13px; background: #f0ecfa; color: #6147b5; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.clear-button:hover { background: #e7e0f8; }
+
+.results-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.results-heading h2 { margin: 0; color: #29233d; font-size: 1.2rem; font-weight: 750; }
+.result-count { color: #8a849b; font-size: .88rem; }
+.emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.emoji-card { min-height: 178px; padding: 20px 18px 18px; border: 1px solid #ebe8f1; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 5px 16px rgb(42 31 77 / 4%); transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+.emoji-card:hover { transform: translateY(-4px); border-color: #d6cdf1; box-shadow: 0 14px 28px rgb(42 31 77 / 10%); }
+.emoji-symbol { display: block; margin: 0 auto 10px; font-size: 2.8rem; line-height: 1.2; }
+.emoji-card h3 { margin: 0 0 8px; color: #302943; font-size: 1rem; font-weight: 750; }
+.emoji-keywords { margin: 0; color: #8a849b; font-size: .78rem; line-height: 1.5; }
+.message-card { display: flex; align-items: center; gap: 16px; max-width: 660px; margin: 30px auto; padding: 24px; border-radius: 18px; background: #fff; box-shadow: 0 8px 26px rgb(42 31 77 / 7%); }
+.message-card h3 { margin: 0 0 5px; color: #302943; font-size: 1.05rem; }
+.message-card p { margin: 0; color: #77718a; font-size: .92rem; }
+.message-symbol { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #f0ecfa; color: #684cc2; font-size: 1.4rem; font-weight: 800; }
+.error-card { border: 1px solid #f1d0d5; background: #fff9fa; }
+.error-card .message-symbol { background: #fde7eb; color: #b83e52; }
+
+.skeleton-card { border-color: transparent; }
+.skeleton-icon, .skeleton-line { display: block; margin-right: auto; margin-left: auto; border-radius: 999px; background: linear-gradient(90deg, #f1eef7 20%, #faf9fc 45%, #f1eef7 70%); background-size: 220% 100%; animation: shimmer 1.25s linear infinite; }
+.skeleton-icon { width: 48px; height: 48px; margin-bottom: 20px; }
+.skeleton-line { height: 12px; margin-bottom: 11px; }
+.skeleton-title { width: 65%; }
+.skeleton-keywords { width: 88%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); border: 0; }
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+@media (max-width: 600px) {
+  .emoji-page { width: min(100% - 28px, 1120px); padding-top: 42px; }
+  .page-header { margin-bottom: 26px; }
+  .page-intro { max-width: 28rem; font-size: .94rem; }
+  .search-panel { min-height: 58px; gap: 8px; margin-bottom: 34px; padding: 0 12px; border-radius: 14px; }
+  .clear-button { padding: 8px 10px; font-size: .78rem; }
+  .emoji-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .emoji-card { min-height: 158px; padding: 16px 10px; }
+  .emoji-symbol { font-size: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
